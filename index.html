@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PISTA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+    <div class="global-bg"></div>
+
+    <div id="start-screen" class="screen active">
+        <div class="menu-content">
+            <div class="main-buttons">
+                <button id="btn-start-game" class="btn-menu disabled" onclick="goToGame()">INICIAR PISTA</button>
+                <button class="btn-menu active-btn" onclick="openSubmenu()">MODO DE JOGO</button>
+                <button class="btn-menu disabled-btn">OPÇÕES</button>
+            </div>
+            <p id="menu-status-text">Defina o conflito para liberar a pista.</p>
+        </div>
+    </div>
+
+    <div id="config-menu" class="screen">
+        <div class="screen-overlay"></div>
+        
+        <div class="config-container">
+            <div class="config-header">
+                <h2>CONFIGURAR CONFLITO</h2>
+                <span id="picking-label">JOGADOR 1: SELECIONE SEU BONDE</span>
+            </div>
+
+            <div class="config-grid">
+                <div class="config-column">
+                    <div class="option-group">
+                        <label>OPONENTES</label>
+                        <select id="select-mode" onchange="toggleDifficulty()">
+                            <option value="pve">J1 VS CPU (Rival)</option>
+                            <option value="pvp">J1 VS J2 (Local)</option>
+                        </select>
+                    </div>
+
+                    <div id="difficulty-group" class="option-group">
+                        <label>NÍVEL DA IA</label>
+                        <select id="select-diff">
+                            <option value="easy">FÁCIL</option>
+                            <option value="medium" selected>MÉDIO</option>
+                            <option value="insane">INSANO</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label>TEMPO</label>
+                        <select id="select-time">
+                            <option value="60">1 MINUTO</option>
+                            <option value="180">3 MINUTOS</option>
+                            <option value="300" selected>5 MINUTOS</option>
+                            <option value="600">10 MINUTOS</option>
+                            <option value="99999">ILIMITADO</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="config-column">
+                    <label>FACÇÕES</label>
+                    <div class="faction-picker" id="faction-picker">
+                        <div class="char-card-container" id="container-TOIC">
+                            <div class="char-card" id="card-TOIC" onclick="pickFaction('TOIC')">
+                                <img src="TOIC_FRENTE.png"><span>TOIC</span>
+                            </div>
+                        </div>
+                        <div class="char-card-container" id="container-TJF">
+                            <div class="char-card" id="card-TJF" onclick="pickFaction('TJF')">
+                                <img src="TJF_FRENTE.png"><span>TJF</span>
+                            </div>
+                        </div>
+                        <div class="char-card-container" id="container-TJS">
+                            <div class="char-card" id="card-TJS" onclick="pickFaction('TJS')">
+                                <img src="TJS_FRENTE.png"><span>TJS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-back" onclick="closeSubmenu()">VOLTAR PARA O MENU</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="screen-overlay" style="background: rgba(0,0,0,0.7);"></div> 
+
+        <div class="game-ui">
+            <div id="timer-display">05:00</div>
+            <div class="scoreboard">
+                <div id="badge-p1" class="score-badge">0</div>
+                <div id="badge-p2" class="score-badge">0</div>
+            </div>
+        </div>
+        
+        <div class="board-wrapper">
+            <div class="board" id="board"></div>
+        </div>
+        
+        <div class="game-controls">
+            <span id="game-status">Vez do J1</span>
+            <button class="btn-action" onclick="confirmTurn()">CONFIRMAR TÁTICA</button>
+            <span id="error-msg"></span>
+        </div>
+    </div>
+
+    <div id="victory-screen" class="screen">
+        <div class="screen-overlay" style="background: rgba(0,0,0,0.9);"></div>
+        
+        <h2 id="victory-reason">A POLÍCIA CHEGOU!</h2>
+        <div class="victory-scene">
+            <div id="winner-sprite" class="v-char"></div>
+            <div id="loser-sprite" class="l-char"></div>
+        </div>
+        <h1 id="victory-text">FACÇÃO VENCEU!</h1>
+        <p id="victory-score">PLACAR FINAL: 0 x 0</p>
+        
+        <button class="btn-menu active-btn" onclick="location.reload()">VOLTAR AO MENU</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
